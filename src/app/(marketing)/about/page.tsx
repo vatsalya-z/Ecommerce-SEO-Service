@@ -7,5 +7,5 @@ const page = getStaticPage("/about/");
 export const metadata = buildMetadata(page);
 
 export default function AboutPage() {
-  return <PageView page={page} />;
+  return <PageView page={page} image="about" />;
 }

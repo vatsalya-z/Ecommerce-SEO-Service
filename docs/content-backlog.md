@@ -108,7 +108,7 @@
 
 ## 9. Product Schema Markup Explained
 - Category: Technical SEO. Intent: informational
-- Primary keyword: product schema markup explained. Secondary: product structured data
+- Primary keyword: product schema markup explained. Secondary: product schema for beginners
 - URL when published: /blog/product-schema-markup-explained/
 - Description: What product structured data does, which properties matter, how to avoid conflicts and how to test markup.
 - Answer directly: How does product schema work?
@@ -199,7 +199,7 @@
 
 ## 16. Google Merchant Center SEO Guide
 - Category: Google Merchant Center. Intent: informational
-- Primary keyword: google merchant center seo guide. Secondary: free product listings
+- Primary keyword: google merchant center seo guide. Secondary: merchant center data for free listings
 - URL when published: /blog/google-merchant-center-seo-guide/
 - Description: How Merchant Center data affects product visibility: feed quality, identifiers, matching landing pages and disapprovals.
 - Answer directly: How does Merchant Center help product visibility?
@@ -223,9 +223,9 @@
 - References: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
 - Cover image (not yet made): Photorealistic commercial photograph: A hand-drawn site structure diagram on paper beside a laptop. Clean light aesthetic, no text, no logos.
 
-## 18. Ecommerce Pagination SEO
+## 18. Ecommerce Pagination SEO Explained
 - Category: Technical SEO. Intent: informational
-- Primary keyword: how to handle ecommerce pagination. Secondary: infinite scroll seo
+- Primary keyword: how to handle ecommerce pagination. Secondary: does infinite scroll hurt seo
 - URL when published: /blog/ecommerce-pagination-seo/
 - Description: How pagination, load more and infinite scroll affect crawling of large categories, and what Google recommends.
 - Answer directly: How should ecommerce pagination be handled?
@@ -262,7 +262,7 @@
 - References: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
 - Cover image (not yet made): Photorealistic commercial photograph: A team checking a launch checklist around a laptop late in the day. Clean light aesthetic, no text, no logos.
 
-## 21. Ecommerce AEO Guide
+## 21. Ecommerce AEO Guide for Online Stores
 - Category: Ecommerce AEO. Intent: informational
 - Primary keyword: ecommerce aeo guide. Secondary: answer engine optimization for stores
 - URL when published: /blog/ecommerce-aeo-guide/

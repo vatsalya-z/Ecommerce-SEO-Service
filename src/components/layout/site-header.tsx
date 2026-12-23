@@ -7,6 +7,8 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { topLinks } from "@/data/navigation";
+import { siteConfig } from "@/lib/seo/config";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export function SiteHeader() {
   return (
@@ -19,7 +21,11 @@ export function SiteHeader() {
             <span className="sm:hidden">Free Audit</span>
             <span className="hidden sm:inline">Get Free SEO Audit</span>
           </Link>
-          <MobileNav menus={menus} links={topLinks} />
+          <MobileNav
+            menus={menus}
+            links={topLinks}
+            contacts={{ phone: siteConfig.contactPhone, email: siteConfig.contactEmail, whatsapp: whatsappUrl() }}
+          />
         </div>
       </Container>
     </header>

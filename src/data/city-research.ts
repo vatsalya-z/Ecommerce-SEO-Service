@@ -1,15 +1,15 @@
 import type { CityResearch, Source } from "@/types/content";
 
 /*
- * REVIEW REQUIRED. These sources were identified through web search results on
- * 2026-12-23; the pages themselves have not been opened and read. Before a city
- * is published, a person must open each source, confirm every statement in
- * `context`, and correct anything out of date. No statistics are quoted.
+ * Sources were opened and compared with each statement on 2026-12-24 (automated
+ * reading). A person should still confirm them before publishing a city, and
+ * correct anything out of date. No statistics are quoted.
+ * Faridabad is left out: its apparel focus could not be confirmed from a source we could read.
  */
-const source = (title: string, url: string): Source => ({ title, url, accessed: "2026-12-23" });
+const source = (title: string, url: string): Source => ({ title, url, accessed: "2026-12-24" });
 
-const ftp = source("Press Information Bureau: Foreign Trade Policy 2023 announcement", "https://pib.gov.in/PressReleasePage.aspx?PRID=1912572");
-const giSearch = source("Geographical Indications Registry: public search", "https://search.ipindia.gov.in/GIRPublicSearch/");
+const ftp = source("Invest UP: Foreign Trade Policy 2023 note", "https://invest.up.gov.in/wp-content/uploads/2023/04/FOREIGN_010423.pdf");
+const gi = source("Geographical Indications Registry: public search", "https://search.ipindia.gov.in/GIRPublicSearch/");
 
 type Entry = [
   focus: string,
@@ -31,11 +31,11 @@ const entries: Record<string, Entry> = {
   ],
   jaipur: [
     "block printing, blue pottery and gemstone jewellery",
-    ["Rajasthan's investment portal describes Jaipur as known for block printing, blue pottery and gemstone jewellery. The district portal also notes Bagru, near the city, for block printing."],
+    ["Rajasthan's investment portal describes Jaipur as known for block printing, blue pottery and gemstone jewellery. The Geographical Indications Registry also lists Bagru hand block print, from near the city."],
     [["Craft names as search terms", "Buyers search by technique and place, such as Bagru print or Jaipur blue pottery. Use those names only where the product genuinely qualifies."], ["Explain the handmade difference", "A guide on how to recognise hand block printing answers a real question and supports the range."], ["Gemstone clarity", "State stone, treatment where known, weight and metal plainly on each product."]],
     ["jewellery", "fashion", "home-decor"],
     [["Can we call our products hand block printed?", "Only if they are. Screen or digital prints should be described as such, both for trust and consumer law."], ["Do overseas buyers search differently?", "Often, using terms such as Indian block print fabric. International keyword research checks that before pages are built."], ["Is a blog worthwhile for a craft brand?", "It can be, when posts explain technique, care and styling and link to the matching products. Short posts published only to add keywords do not help."]],
-    [source("Rising Rajasthan: handlooms and handicrafts", "https://rising.rajasthan.gov.in/handlooms-and-handicrafts"), source("Jaipur district portal", "https://jaipur.rajasthan.gov.in/home/dptHome")],
+    [source("Rising Rajasthan: handlooms and handicrafts", "https://rising.rajasthan.gov.in/handlooms-and-handicrafts"), gi],
   ],
   jodhpur: [
     "wooden furniture, wrought iron and handicrafts",
@@ -47,11 +47,11 @@ const entries: Record<string, Entry> = {
   ],
   tiruppur: [
     "cotton knitwear",
-    ["A Ministry of MSME industrial profile and a Ministry of Textiles district export action plan both describe Tiruppur as a leading centre for cotton knitwear and its export."],
+    ["A Ministry of MSME industrial profile describes Tiruppur as a leading centre for cotton knitwear and its export."],
     [["Manufacturer to brand", "A knitwear unit launching its own store competes on fabric weight, fit and pack value, which should be stated on every product."], ["Attribute-rich categories", "GSM, neck style, sleeve and pack size are natural filters; only some deserve indexable pages."], ["Bulk and custom enquiries", "Custom and corporate orders justify their own pages with minimum quantities and process."]],
     ["fashion", "baby-products", "sports"],
     [["Can a factory rank for retail T-shirt searches?", "Broad terms are competitive. Specific fabric, fit and pack searches are usually a more realistic start."], ["Do we need separate sites for export and retail?", "Not necessarily. Clear sections can work; separate domains add cost and split authority."], ["Which pages should a new knitwear brand build first?", "The categories it can keep in stock in every size, followed by the product pages inside them."]],
-    [source("DC MSME: brief industrial profile of Tiruppur", "https://dcmsme.gov.in/dips/2016-17/DIP.TIRUPUR.2015.16.pdf"), source("Ministry of Textiles: Tiruppur district export action plan", "https://www.texmin.gov.in/static/uploads/2026/08/537b04b301d62084a4bb706a60233538.pdf")],
+    [source("DC MSME: brief industrial profile of Tiruppur", "https://dcmsme.gov.in/dips/2016-17/DIP.TIRUPUR.2015.16.pdf")],
   ],
   ludhiana: [
     "knitwear and hosiery",
@@ -87,15 +87,15 @@ const entries: Record<string, Entry> = {
   ],
   noida: [
     "electronics and readymade garments",
-    ["A Press Information Bureau release and the Census district handbook identify electronic goods and readymade garments among the notable products of Gautam Buddha Nagar, the district that includes Noida."],
+    ["The Census 2011 district handbook names electronic goods among the industries of Gautam Buddha Nagar, the district that includes Noida, and readymade garments among the products made in Noida."],
     [["Specification-led electronics pages", "Model numbers, compatibility and warranty terms are what buyers of electronic goods check."], ["Apparel labels going direct", "Garment makers launching a consumer store need original product copy and a category plan from the start."], ["Keep product data in step", "Feeds, pages and stock must agree, particularly where prices move often."]],
     ["electronics", "fashion"],
     [["Are Noida and Delhi treated as one market?", "For many online searches location barely matters. This page addresses businesses based in Noida; national keyword targeting is planned separately."], ["Do you need to visit our office?", "No. The work is delivered remotely using your platform, analytics and Search Console."], ["Should marketplace descriptions be reused on our store?", "Better not. Write fuller, original information for your own pages so there is a reason to choose them."]],
-    [source("Press Information Bureau: district export products", "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1780245&reg=48&lang=2"), source("Census of India 2011: Gautam Buddha Nagar district handbook", "https://censusindia.gov.in/nada/index.php/catalog/1212/download/3862/DH_2011_0910_PART_A_DCHB_GAUTAM_BUDDHA_NAGAR.pdf")],
+    [source("Census of India 2011: Gautam Buddha Nagar district handbook", "https://censusindia.gov.in/nada/index.php/catalog/1212/download/3862/DH_2011_0910_PART_A_DCHB_GAUTAM_BUDDHA_NAGAR.pdf")],
   ],
   varanasi: [
     "handloom sarees and handicrafts",
-    ["The district website and the Geographical Indications programme recognise Banaras brocades and sarees. Foreign Trade Policy 2023 also designated Varanasi a Town of Export Excellence for handloom and handicraft."],
+    ["The district website and the Geographical Indications programme recognise Banaras brocades and sarees. Foreign Trade Policy 2023 also declared Varanasi a Town of Export Excellence."],
     [["Authenticity content", "Buyers want to know how to tell a handwoven Banarasi from an imitation. A careful guide answers that and builds confidence."], ["Weave and fabric categories", "Katan, organza and other weaves can each form a category where demand supports it."], ["Careful use of the GI name", "Use the protected name only for goods entitled to it."]],
     ["fashion"],
     [["How should one-of-a-kind sarees be handled?", "Keep a lasting category for the weave and decide in advance how sold pieces are retired or redirected."], ["Can small weaver brands compete online?", "Specific weave, colour and authenticity searches offer more room than the single broad term."], ["Should prices be shown for handwoven sarees?", "Showing them helps shoppers and allows accurate product data. Where a piece is made to order, explain how pricing and lead time work."]],
@@ -103,35 +103,27 @@ const entries: Record<string, Entry> = {
   ],
   moradabad: [
     "metal handicrafts",
-    ["Foreign Trade Policy 2023 designated Moradabad a Town of Export Excellence for handicrafts."],
+    ["The Geographical Indications Registry lists Moradabad Metal Craft, and Foreign Trade Policy 2023 declared Moradabad a Town of Export Excellence."],
     [["Material and finish naming", "Brass, copper, aluminium and finish types should be explicit in titles and filters."], ["Decor and utility separated", "Kitchen and table items need food-safety information; decor needs size and finish."], ["Trade catalogue to online store", "Item codes from an export catalogue need descriptive names before they can be found."]],
     ["home-decor"],
     [["Our products only have item codes. Where do we start?", "Group them by what buyers would call them, then write names and attributes for the priority ranges."], ["Do you help with export marketplaces?", "Our work covers search visibility; marketplace account and export compliance are separate."], ["Do we need food-safety wording on kitchen items?", "State materials, coatings and care accurately, and claim food safety only where testing supports it."], ["Should export and domestic catalogues be separate?", "Separate them where prices, pack sizes or compliance differ, with clear links, so each buyer sees what applies."]],
-    [ftp],
-  ],
-  faridabad: [
-    "apparel manufacturing",
-    ["Foreign Trade Policy 2023 designated Faridabad a Town of Export Excellence for apparel."],
-    [["Contract maker to own label", "Manufacturers starting a consumer brand have no search history, so early work focuses on specific product searches."], ["Fit and fabric information", "New labels earn trust by being precise about measurements and materials."], ["Brand name visibility", "Make the label, the company and the store clearly connected across pages and profiles."]],
-    ["fashion"],
-    [["How long before a new store is visible?", "Brand searches can appear soon after indexing; product and category terms take considerably longer."], ["Is a page for Delhi needed too?", "Not for the same business. One accurate page about where you are is better than several near-copies."], ["What should a new apparel label measure first?", "Whether its pages are indexed, which searches show them and which products get added to the cart. Those three tell you where the next effort belongs."], ["Can a factory's existing website become the store?", "It can, if retail pages are kept distinct from the trade and capability content, and old addresses are redirected when they change."]],
-    [ftp],
+    [gi, ftp],
   ],
   mirzapur: [
     "handmade carpets and dari",
-    ["Foreign Trade Policy 2023 designated Mirzapur a Town of Export Excellence for handmade carpet and dari."],
+    ["The Geographical Indications Registry lists Mirzapur Handmade Dari, and Foreign Trade Policy 2023 declared Mirzapur a Town of Export Excellence."],
     [["Construction details", "Knotted, tufted and flat-woven rugs differ in price and use. Say which each one is."], ["Size and room guidance", "A rug size guide answers the commonest buying doubt."], ["International discovery", "Carpet buyers abroad may search with different words; research each market before writing."]],
     ["home-decor", "furniture"],
     [["Should we show maker stories?", "Where they are true and the people agree. They help shoppers understand the price of handmade work."], ["How do we list custom sizes?", "On a dedicated page explaining lead time and how to request a quote."], ["Which searches suit a small rug seller?", "Specific combinations of construction, material, size and room, which are usually less contested than the broad word carpet."], ["Do sample swatches belong on the site?", "If you offer them, say how to order. It helps buyers judge colour and texture before a larger purchase."]],
-    [ftp],
+    [gi, ftp],
   ],
   firozabad: [
     "glassware and bangles",
-    ["Firozabad glass, covering glassware and bangles, appears in the Geographical Indications Registry's records."],
+    ["Firozabad Glass is listed in the Geographical Indications Registry. The Incredible India tourism site describes the city's glassware and glass bangles."],
     [["Fragile-goods confidence", "Packaging, breakage and replacement terms belong on product pages."], ["Two distinct catalogues", "Bangles are searched by colour, size and occasion; glassware by use and set size."], ["Set and size clarity", "State how many pieces are included and their measurements."]],
     ["home-decor", "fashion"],
     [["Do bangle sizes need separate pages?", "No. Treat sizes as options and provide a measuring guide."], ["Can we mention the GI?", "Only after checking the current registration and whether your goods are authorised to use it."], ["Which searches suit a new bangle store?", "Colour, occasion and set searches that match products you can keep in stock, before broad terms that large marketplaces dominate."], ["Should bulk wedding orders have a page?", "Yes if you handle them: give minimum quantity, customisation options, lead time and how to enquire."], ["What photographs matter for glass?", "Show scale, the full set and the finish in natural light, with alt text that describes each view."]],
-    [giSearch],
+    [gi, source("Incredible India: Firozabad glass", "https://www.incredibleindia.gov.in/en/uttar-pradesh/firozabad-glass")],
   ],
 };
 
@@ -148,7 +140,6 @@ const startingPoints: Record<string, string> = {
   noida: "A sensible first step for a Noida-based electronics or apparel seller is to check product data at its source: identifiers, specifications, sizes, price and stock. Those fields drive titles, structured data and shopping feeds, so errors there appear everywhere. Then review whether the store's own pages add anything beyond what marketplaces already show, such as compatibility help, fit guidance or clear warranty terms, and prioritise the ranges where you can offer that reliably.",
   varanasi: "A sensible first step for a Varanasi saree seller is to record fabric, weave, zari type, length and origin for each piece and to agree which words the store will use. Buyers paying for handwork look for that detail and for honest photographs of colour and border. Because many pieces are unique, plan the life of a product page in advance: what stays when it sells, where visitors are sent and how the weave category keeps its value through constant change.",
   moradabad: "A sensible first step for a Moradabad manufacturer going online is to translate an internal catalogue into shopper language. Choose a few ranges with dependable stock, name them by object, material and use, state size and care, and photograph them in context. Build categories from those words. It is better to launch fifty products that can be understood than several thousand entries that differ only by a code and compete with one another in search.",
-  faridabad: "A sensible first step for a new Faridabad apparel label is to choose a narrow range where it can be specific, such as a fabric, a fit or a use, and to describe it better than larger sellers do. Set up Search Console and ecommerce tracking before launch so early queries are not lost. Keep the company name, brand name and store details consistent across the site, social profiles and listings, so that searches for the brand lead to one clear source.",
   mirzapur: "A sensible first step for a Mirzapur rug seller is to describe construction, material, pile, size and origin consistently, then decide whether the store serves households, designers or bulk importers, or each through its own section. Those buyers compare different things. Large images matter but must be served responsively. Where custom sizes are offered, explain the process and timeline on a permanent page and link to it from every relevant product.",
   firozabad: "A sensible first step for a Firozabad glass or bangle seller is to separate the two catalogues and give each its own naming rules. Bangles need colour, size, finish and set count; glassware needs use, capacity, piece count and care. State packing and breakage terms where the buying decision is made. Then check which of those details appear as searches, and build categories only for the groups that have both demand and dependable stock.",
 };

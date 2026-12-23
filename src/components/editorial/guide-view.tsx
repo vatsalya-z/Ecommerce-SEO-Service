@@ -3,6 +3,7 @@ import { Download } from "lucide-react";
 import { CtaBand } from "@/components/content/cta-band";
 import { ContentSections } from "@/components/content/content-sections";
 import { LinkGrid } from "@/components/content/link-grid";
+import { Media } from "@/components/content/media";
 import { ShareLinks } from "@/components/editorial/share-links";
 import { TableOfContents } from "@/components/editorial/table-of-contents";
 import { JsonLd } from "@/components/schema/json-ld";
@@ -45,6 +46,7 @@ export function GuideView({ guide }: { guide: Guide }) {
       <Container className="grid grid-cols-1 gap-10 py-12 lg:grid-cols-[17rem_minmax(0,1fr)]">
         <aside><TableOfContents items={toc} /></aside>
         <div className="min-w-0 space-y-12">
+          <Media id={`guide-${guide.slug}`} optional priority sizes="(min-width: 1024px) 60vw, 100vw" className="max-w-3xl rounded-lg" />
           <ContentSections sections={guide.sections} />
           {guide.checklist && (
             <section id="checklist" className="max-w-3xl space-y-4">

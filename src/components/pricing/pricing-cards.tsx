@@ -17,8 +17,8 @@ export function PricingCards({ compact = false }: { compact?: boolean }) {
             <li
               key={plan.id}
               className={cn(
-                "relative flex h-full flex-col gap-4 rounded-lg border bg-background p-7 shadow-card",
-                plan.recommended ? "border-2 border-primary shadow-raised" : "border-border",
+                "relative flex h-full flex-col gap-4 rounded-lg border bg-background p-7 shadow-card transition duration-300 hover:shadow-raised motion-safe:hover:-translate-y-1.5",
+                plan.recommended ? "border-2 border-primary bg-linear-to-b from-accent-subtle to-background to-40% shadow-raised" : "border-border",
               )}
             >
               {plan.recommended && (

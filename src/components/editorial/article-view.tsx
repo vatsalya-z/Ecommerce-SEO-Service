@@ -2,6 +2,7 @@ import { CtaBand } from "@/components/content/cta-band";
 import { ContentSections } from "@/components/content/content-sections";
 import { FaqList } from "@/components/content/faq-list";
 import { LinkGrid } from "@/components/content/link-grid";
+import { Media } from "@/components/content/media";
 import { ReadingProgress } from "@/components/editorial/reading-progress";
 import { ShareLinks } from "@/components/editorial/share-links";
 import { TableOfContents } from "@/components/editorial/table-of-contents";
@@ -35,7 +36,7 @@ export function ArticleView({ article }: { article: BlogArticle }) {
     <>
       <ReadingProgress />
       {pageSchemas(article, breadcrumbs).map((schema, i) => <JsonLd key={i} data={schema} />)}
-      <header className="border-b border-border bg-surface py-10 sm:py-14">
+      <header className="page-hero border-b border-border py-10 sm:py-14">
         <Container className="space-y-5">
           <Breadcrumbs items={breadcrumbs} />
           <p className="text-sm font-semibold text-primary">{article.category}</p>
@@ -43,7 +44,11 @@ export function ArticleView({ article }: { article: BlogArticle }) {
           <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">{article.intro}</p>
           <p className="text-sm text-muted-foreground">
             {author && <>By {author.name} · </>}
-            Published <time dateTime={article.publishedAt}>{date(article.publishedAt)}</time>
+            {article.status === "published" ? (
+              <>Published <time dateTime={article.publishedAt}>{date(article.publishedAt)}</time></>
+            ) : (
+              "Draft awaiting review"
+            )}
             {article.lastReviewed && <> · Last reviewed <time dateTime={article.lastReviewed}>{date(article.lastReviewed)}</time></>}
             {" · "}{readingMinutes(article)} min read
           </p>
@@ -53,6 +58,7 @@ export function ArticleView({ article }: { article: BlogArticle }) {
       <Container className="grid grid-cols-1 gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <aside className="lg:order-2"><TableOfContents items={toc} /></aside>
         <article className="min-w-0 space-y-12">
+          <Media id={`blog-${article.slug}`} optional priority sizes="(min-width: 1024px) 60vw, 100vw" className="max-w-3xl rounded-lg" />
           <div className="max-w-3xl rounded-lg border border-border bg-accent-subtle p-6">
             <p className="text-sm font-semibold">Short answer</p>
             <p className="mt-2 leading-relaxed">{article.directAnswer}</p>

@@ -7,10 +7,11 @@ export const siteConfig = {
   defaultOgImage: "/og/default.png",
   /** Off by default so previews and unfinished builds are never indexed. */
   allowIndexing: process.env.ALLOW_INDEXING === "true",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
-  contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE || null,
+  // Zoom Digital's public contact details; the variables override them.
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@zoomdigital.in",
+  contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 85108 78729",
   /** Shown only when supplied. Digits with country code, e.g. 919876543210. */
-  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "") || null,
+  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "918510878729").replace(/\D/g, "") || null,
   address: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || null,
   businessHours: process.env.NEXT_PUBLIC_BUSINESS_HOURS || null,
   description:
@@ -19,8 +20,8 @@ export const siteConfig = {
   /** Model-training crawlers are blocked unless the owner chooses to allow them. */
   allowAiTraining: process.env.AI_TRAINING_CRAWLERS === "allow",
   tagline: "Helping Ecommerce Brands Grow Through Search Visibility.",
-  /** Footer credit link. Set once the official address is supplied. */
-  creditUrl: process.env.NEXT_PUBLIC_CREDIT_URL || "#",
+  /** Footer credit link. */
+  creditUrl: process.env.NEXT_PUBLIC_CREDIT_URL || "https://www.zoomdigital.in/",
   /** Only profiles with a real URL are shown. */
   social: [
     { label: "LinkedIn", url: process.env.NEXT_PUBLIC_LINKEDIN_URL },

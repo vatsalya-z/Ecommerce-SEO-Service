@@ -37,7 +37,7 @@ Switches that need an owner's decision:
 - **Pricing:** plans and deliverables are in `src/content/pricing`.
 - **Lead capture, publishing, deployment:** see `docs/deployment.md`,
   `docs/seo-and-publishing.md` and `docs/report-final.md`.
-- **Photographs:** save each file at the path in `src/content/images.ts` and set its status to `ready`.
+- **Photographs:** prompts and file names are in `docs/image-prompts.md`; save a file and rebuild.
 - **Footer credit and social links:** `NEXT_PUBLIC_CREDIT_URL` and friends in `.env.example`.
 
 City pages must each carry genuinely local, distinct content. Near-identical pages

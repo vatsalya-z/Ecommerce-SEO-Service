@@ -7,5 +7,5 @@ const page = getStaticPage("/our-process/");
 export const metadata = buildMetadata(page);
 
 export default function OurProcessPage() {
-  return <PageView page={page} />;
+  return <PageView page={page} image="process" />;
 }

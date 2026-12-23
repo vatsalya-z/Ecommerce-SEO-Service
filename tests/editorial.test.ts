@@ -26,8 +26,12 @@ describe("backlog", () => {
   });
 
   it("does not compete with an existing page for a keyword", () => {
-    const taken = new Set(keywordMap(allPages).map((row) => row.keyword));
-    expect(articleBriefs.filter((brief) => taken.has(brief.primaryKeyword)).map((b) => b.primaryKeyword)).toEqual([]);
+    // An article written from a brief is that brief's own page, not a competitor.
+    const rows = keywordMap(allPages);
+    const clashes = articleBriefs.filter((brief) =>
+      rows.some((row) => row.keyword === brief.primaryKeyword && row.targetUrl !== `/blog/${brief.slug}/`),
+    );
+    expect(clashes.map((b) => b.primaryKeyword)).toEqual([]);
   });
 
   it("is complete and points at real services", () => {

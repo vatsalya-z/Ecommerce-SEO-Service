@@ -1,3 +1,6 @@
+import { guides } from "@/content/guides";
+import { industries } from "@/content/industries";
+import { platforms } from "@/content/platforms";
 import { describe, expect, it } from "vitest";
 
 import { imageAssets } from "@/content/images";
@@ -71,7 +74,19 @@ describe("content integrity", () => {
   });
 
   it("describes every planned image", () => {
-    expect(duplicates(imageAssets.map((image) => image.src))).toEqual([]);
+    expect(duplicates(imageAssets.map((image) => image.file))).toEqual([]);
     expect(imageAssets.every((image) => image.alt.length > 10)).toBe(true);
+  });
+
+  it("has a slot for every page that shows a picture", () => {
+    const ids = new Set(imageAssets.map((image) => image.id));
+    const wanted = [
+      ...services.map((p) => `service-${p.slug}`),
+      ...platforms.map((p) => `platform-${p.slug}`),
+      ...industries.map((p) => `industry-${p.slug.replace(/-ecommerce-seo$/, "")}`),
+      ...guides.map((p) => `guide-${p.slug}`),
+      "home-hero", "about", "process", "audit", "contact",
+    ];
+    expect(wanted.filter((id) => !ids.has(id))).toEqual([]);
   });
 });

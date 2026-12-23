@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ContentSections } from "@/components/content/content-sections";
 import { FaqList } from "@/components/content/faq-list";
 import { LinkGrid } from "@/components/content/link-grid";
+import { Media } from "@/components/content/media";
 import { JsonLd } from "@/components/schema/json-ld";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { Container } from "@/components/ui/container";
@@ -12,7 +13,7 @@ import { getBreadcrumbs } from "@/lib/seo/breadcrumbs";
 import type { Guide, PageRecord } from "@/types/content";
 
 /** Shared page layout. It renders the only H1 on the page. */
-export function PageView({ page, children }: { page: PageRecord; children?: ReactNode }) {
+export function PageView({ page, image, children }: { page: PageRecord; image?: string; children?: ReactNode }) {
   const breadcrumbs = getBreadcrumbs(page);
   const services = serviceLinks(page.relatedServices);
   const resources = resourceLinks(page.relatedResources);
@@ -23,7 +24,7 @@ export function PageView({ page, children }: { page: PageRecord; children?: Reac
         <JsonLd key={i} data={schema} />
       ))}
 
-      <header className="border-b border-border bg-surface py-10 sm:py-14">
+      <header className="page-hero border-b border-border py-10 sm:py-14">
         <Container className="space-y-5">
           <Breadcrumbs items={breadcrumbs} />
           <h1 className="max-w-3xl text-h1">{page.h1}</h1>
@@ -32,6 +33,7 @@ export function PageView({ page, children }: { page: PageRecord; children?: Reac
       </header>
 
       <Container className="space-y-14 py-12 sm:py-16">
+        {image && <Media id={image} optional priority sizes="(min-width: 1024px) 896px, 100vw" className="max-w-4xl rounded-lg" />}
         {page.sections.length > 0 && <ContentSections sections={page.sections} />}
 
         {"references" in page && (

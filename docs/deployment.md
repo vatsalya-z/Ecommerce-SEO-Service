@@ -25,8 +25,8 @@ Names and notes are in `.env.example`. Never prefix a secret with `NEXT_PUBLIC_`
 | `ALLOW_INDEXING` | `true` once content is reviewed | `false` |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | required | use a separate test project |
 | `UPSTASH_REDIS_REST_URL`, `_TOKEN` | recommended | optional |
-| `NEXT_PUBLIC_CONTACT_EMAIL`, `_PHONE`, `_WHATSAPP_NUMBER` | verified values | same |
-| `NEXT_PUBLIC_CREDIT_URL` | official Zoom Digital address | same |
+| `NEXT_PUBLIC_CONTACT_EMAIL`, `_PHONE`, `_WHATSAPP_NUMBER` | optional: default to Zoom Digital's public details | same |
+| `NEXT_PUBLIC_CREDIT_URL` | optional: defaults to zoomdigital.in | same |
 | `RESEND_API_KEY`, `EMAIL_FROM`, `LEAD_NOTIFICATION_EMAIL` | for email alerts | leave unset |
 | `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | from each console | unset |
 | `NEXT_PUBLIC_GTM_ID` or `NEXT_PUBLIC_GA_ID` | optional | unset |

@@ -5,6 +5,7 @@ import { articleBriefs } from "@/content/blogs/backlog";
 import { clusters } from "@/content/clusters";
 import { glossaryTerms } from "@/content/glossary";
 import { guides } from "@/content/guides";
+import { imageAssets } from "@/content/images";
 import { locations } from "@/content/locations";
 import { services } from "@/content/services";
 import { allPages } from "@/content/registry";
@@ -87,4 +88,31 @@ writeFileSync(
     "\n\n### Service to guide\n\n" +
     services.map((s) => `- ${s.path}: ${guides.filter((g) => g.relatedServices.includes(s.slug)).map((g) => g.path).join(", ") || "none"}`).join("\n") +
     "\n\n### Glossary\n\n" + glossaryTerms.map((t) => `- ${t.term}: ${t.resource}`).join("\n") + "\n",
+);
+
+const imageStyle =
+  "Ultra-realistic photograph, shot on a full-frame camera, 35mm lens, natural soft daylight, true-to-life colour, " +
+  "realistic skin texture and correct hands, shallow depth of field, clean light interior with subtle blue accents, " +
+  "Indian setting and people where people appear. Landscape 3:2. No text, letters, numbers, logos, brand names, watermarks or readable screens.";
+writeFileSync(
+  "docs/image-prompts.md",
+  `# Image prompts (${imageAssets.length} images)
+
+## Images kaise lagayein
+1. Neeche se prompt copy karke kisi image generator me chalayein (3:2 landscape, kam se kam 1600x1067).
+2. File ko bilkul diye gaye naam se us folder me save karein. Extension .jpg, .png, .webp ya .avif chalega.
+3. Site dobara build ya deploy karein. Image apne aap sahi jagah lag jayegi.
+
+Har file 1 MB se chhoti rakhein. Image me ajeeb haath, text ya logo dikhe to dobara banayein.
+Kisi asli insaan, brand ya client jaisi dikhne wali image na lagayein. Pehle home page, services aur industries ki images banayein.
+
+` +
+    imageAssets.map((image, i) => [
+      `## ${i + 1}. ${image.id}${image.src ? " (lag chuki hai)" : ""}`,
+      `Save as: \`public${image.file}.jpg\``,
+      `Alt text: ${image.alt}`,
+      "```text",
+      `${image.prompt.replace(/\.$/, "")}. ${imageStyle}`,
+      "```",
+    ].join("\n")).join("\n\n") + "\n",
 );

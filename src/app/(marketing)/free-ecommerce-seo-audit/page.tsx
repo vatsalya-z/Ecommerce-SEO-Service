@@ -9,7 +9,7 @@ export const metadata = buildMetadata(page);
 
 export default function FreeAuditPage() {
   return (
-    <PageView page={page}>
+    <PageView page={page} image="audit">
       <LeadForm variant="audit" />
     </PageView>
   );

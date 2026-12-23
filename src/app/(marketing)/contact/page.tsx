@@ -26,7 +26,7 @@ export default function ContactPage() {
   ].filter((item) => Boolean(item)) as { icon: typeof Mail; label: string; node: React.ReactNode }[];
 
   return (
-    <PageView page={page}>
+    <PageView page={page} image="contact">
       <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
         <section className="space-y-5">
           <h2 className="text-h2">Send us an enquiry</h2>

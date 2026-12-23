@@ -6,7 +6,7 @@ import { NewsletterForm } from "@/components/editorial/newsletter-form";
 import { PageView } from "@/components/pages/page-view";
 import { blogArticles } from "@/content/blogs";
 import { getStaticPage, resourceLinks } from "@/content/registry";
-import { listArticles, paginate } from "@/lib/content/blog";
+import { categorySlug, listArticles, paginate } from "@/lib/content/blog";
 
 export function BlogIndex({ number }: { number: number }) {
   const all = listArticles(blogArticles);
@@ -20,6 +20,11 @@ export function BlogIndex({ number }: { number: number }) {
     <PageView page={getStaticPage("/blog/")}>
       {featured ? (
         <>
+          <nav aria-label="Categories" className="flex flex-wrap gap-2">
+            {[...new Set(all.map((a) => a.category))].map((name) => (
+              <Link key={name} href={`/blog/category/${categorySlug(name)}/`} className="rounded-md border border-border px-3 py-2 text-sm hover:border-primary">{name}</Link>
+            ))}
+          </nav>
           <ArticleSearch items={all.map(({ path, title, intro, category }) => ({ path, title, intro, category }))} />
           {number === 1 && (
             <section className="space-y-3 rounded-lg border border-border bg-accent-subtle p-8">

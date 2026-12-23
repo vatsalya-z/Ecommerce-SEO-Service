@@ -11,6 +11,7 @@ import { IconCard } from "@/components/content/icon-card";
 import { Media } from "@/components/content/media";
 import { cityLinks } from "@/components/layout/menus";
 import { PricingCards } from "@/components/pricing/pricing-cards";
+import { Slider } from "@/components/ui/slider";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -30,10 +31,10 @@ export function TrustBar() {
   return (
     <section aria-label="What we offer" className="border-y border-border bg-surface py-6">
       <Container>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="reveal-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {items.map(([Icon, label]) => (
-            <li key={label} className="flex items-center gap-3 text-sm font-semibold">
-              <Icon aria-hidden className="size-5 shrink-0 text-primary" strokeWidth={1.75} />
+            <li key={label} className="group flex items-center gap-3 rounded-md p-2 text-sm font-semibold transition hover:bg-background hover:shadow-card">
+              <Icon aria-hidden className="size-5 shrink-0 text-primary transition-transform group-hover:scale-125" strokeWidth={1.75} />
               {label}
             </li>
           ))}
@@ -114,27 +115,27 @@ export function Industries() {
     [Sofa, "Furniture", "furniture-ecommerce-seo", "industry-furniture"],
     [Lamp, "Home Decor", "home-decor-ecommerce-seo", "industry-home-decor"],
     [Apple, "Grocery", "grocery-ecommerce-seo", "industry-grocery"],
-    [HeartPulse, "Health and Wellness", "health-wellness-ecommerce-seo", "industry-health"],
+    [HeartPulse, "Health and Wellness", "health-wellness-ecommerce-seo", "industry-health-wellness"],
     [Dumbbell, "Sports and Fitness", "sports-ecommerce-seo", "industry-sports"],
-    [Baby, "Baby Products", "baby-products-ecommerce-seo", "industry-baby"],
-    [CupSoda, "Food and Beverage", "food-beverage-ecommerce-seo", "industry-food"],
+    [Baby, "Baby Products", "baby-products-ecommerce-seo", "industry-baby-products"],
+    [CupSoda, "Food and Beverage", "food-beverage-ecommerce-seo", "industry-food-beverage"],
     [Footprints, "Footwear", "footwear-ecommerce-seo", "industry-footwear"],
   ];
   return (
     <Section tone="surface" eyebrow="Industries" title="Ecommerce SEO for Every Industry">
-      <ul className="reveal-stagger grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+      <Slider label="Industries">
         {items.map(([icon, title, slug, image]) => (
-          <li key={slug}>
-            <Link href={`/industries/${slug}/`} className="group block h-full overflow-hidden rounded-lg border border-border bg-background shadow-card transition hover:shadow-raised">
+          <li key={slug} className="w-[68%] shrink-0 snap-start sm:w-[42%] md:w-[31%] lg:w-[23.5%]">
+            <Link href={`/industries/${slug}/`} className="card-line group block h-full overflow-hidden rounded-lg border border-border bg-background shadow-card transition duration-300 hover:shadow-raised">
               <Media id={image} icon={icon} sizes="(min-width: 1024px) 25vw, 50vw" />
               <h3 className="flex items-center justify-between gap-2 p-3 text-sm font-semibold sm:p-4">
                 {title}
-                <ArrowRight aria-hidden className="size-4 shrink-0 text-primary" />
+                <ArrowRight aria-hidden className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
               </h3>
             </Link>
           </li>
         ))}
-      </ul>
+      </Slider>
     </Section>
   );
 }
@@ -152,11 +153,11 @@ export function Process() {
     <Section eyebrow="How we work" title="Our Ecommerce SEO Growth Process">
       <ol className="reveal-stagger grid lg:grid-cols-6">
         {steps.map(([title, text], i) => (
-          <li key={title} className="relative flex gap-4 pb-8 last:pb-0 lg:flex-col lg:pr-5 lg:pb-0">
+          <li key={title} className="group relative flex gap-4 pb-8 last:pb-0 lg:flex-col lg:pr-5 lg:pb-0">
             {i < steps.length - 1 && (
               <span aria-hidden className="absolute top-10 bottom-0 left-5 w-px bg-input lg:top-5 lg:right-0 lg:bottom-auto lg:left-10 lg:h-px lg:w-auto" />
             )}
-            <span className="relative flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-background font-heading font-bold text-primary">{i + 1}</span>
+            <span className="relative flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-background font-heading font-bold text-primary transition duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">{i + 1}</span>
             <div className="space-y-1.5">
               <h3 className="text-base leading-snug">{title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{text}</p>
@@ -185,7 +186,7 @@ export function ProductVisibility() {
   return (
     <Section tone="surface" eyebrow="Product SEO" title="How We Improve Product Visibility">
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
-        <figure className="reveal space-y-4 rounded-lg border border-border bg-background p-5 shadow-raised">
+        <figure className="reveal-left space-y-4 rounded-lg border border-border bg-background p-5 shadow-raised">
           <figcaption className="rounded-sm bg-muted px-3 py-1.5 text-xs font-semibold">Illustrative example. Not a real product or listing.</figcaption>
           <p className="flex items-center gap-2 overflow-hidden text-xs text-muted-foreground">{tag(7)}<span className="truncate">yourstore.example/kurtas/indigo-block-print-cotton-kurta/</span></p>
           <p className="flex items-center gap-2 text-xs text-primary">{tag(6)}Women / Kurtas / Cotton</p>
@@ -204,7 +205,7 @@ export function ProductVisibility() {
         </figure>
         <ol className="reveal-stagger space-y-3">
           {callouts.map(([title, text], i) => (
-            <li key={title} className="flex gap-3 rounded-md border border-border bg-background p-4">
+            <li key={title} className="flex gap-3 rounded-md border border-border bg-background p-4 transition duration-300 hover:border-primary hover:shadow-raised motion-safe:hover:translate-x-1">
               {tag(i + 1)}
               <p className="text-sm"><strong className="block">{title}</strong><span className="text-muted-foreground">{text}</span></p>
             </li>
@@ -227,7 +228,7 @@ export function AiSearch() {
   return (
     <Section tone="blue">
       <div className="grid items-center gap-10 lg:grid-cols-2">
-        <div className="reveal space-y-5">
+        <div className="reveal-left space-y-5">
           <h2 className="text-h2 text-balance text-deep">Prepare Your Ecommerce Brand for the Future of Search</h2>
           <p className="leading-relaxed text-muted-foreground">
             Shoppers now ask full questions and read summarised answers. We work on discoverability in tools such as
@@ -244,7 +245,7 @@ export function AiSearch() {
             ))}
           </ul>
         </div>
-        <figure className="reveal space-y-4 rounded-lg border border-border bg-background p-5 shadow-raised">
+        <figure className="reveal-right space-y-4 rounded-lg border border-border bg-background p-5 shadow-raised">
           <p className="ml-auto w-fit max-w-[85%] rounded-md bg-primary px-4 py-2.5 text-sm text-primary-foreground">Which cotton bedsheet is good for hot weather?</p>
           <div className="space-y-3 rounded-md border border-border bg-surface p-4 text-sm">
             <p className="flex items-center gap-2 font-semibold"><Sparkles aria-hidden className="size-4 text-primary" />Example answer</p>
@@ -327,7 +328,7 @@ export function Resources() {
       <ul className="reveal-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {guides.map((guide) => (
           <li key={guide.path}>
-            <Link href={guide.path} className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-background shadow-card transition hover:shadow-raised">
+            <Link href={guide.path} className="card-line group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-background shadow-card transition duration-300 hover:shadow-raised motion-safe:hover:-translate-y-1.5">
               <Media id={`guide-${guide.slug}`} icon={FileSearch} />
               <div className="space-y-2 p-5">
                 <p className="text-xs font-semibold text-primary uppercase">{guide.category}</p>
@@ -348,7 +349,7 @@ export function Locations() {
       <ul className="flex flex-wrap gap-3">
         {cityLinks.map((city) => (
           <li key={city.path}>
-            <Link href={city.path} className="flex min-h-11 items-center gap-2 rounded-md border border-border px-4 text-sm font-medium hover:border-primary hover:text-primary">
+            <Link href={city.path} className="flex min-h-11 items-center gap-2 rounded-md border border-border px-4 text-sm font-medium transition duration-200 hover:border-primary hover:text-primary hover:shadow-card motion-safe:hover:-translate-y-0.5">
               <MapPin aria-hidden className="size-4 text-primary" strokeWidth={1.75} />{city.label}
             </Link>
           </li>

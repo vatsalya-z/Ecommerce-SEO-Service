@@ -42,12 +42,12 @@ function HeroIllustration() {
 }
 
 export function Hero({ title }: { title: string }) {
-  const photoReady = imageAssets.some((image) => image.id === "home-hero" && image.status === "ready");
+  const photoReady = imageAssets.some((image) => image.id === "home-hero" && image.src);
 
   return (
-    <section className="bg-linear-to-b from-accent-subtle to-background py-12 sm:py-20">
+    <section className="hero-surface py-12 sm:py-20">
       <Container className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="space-y-6">
+        <div className="hero-copy space-y-6">
           <p className="text-sm font-semibold tracking-wide text-primary uppercase">Ecommerce SEO Agency</p>
           <h1 className="text-display text-balance text-deep">{title}</h1>
           <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
@@ -64,11 +64,19 @@ export function Hero({ title }: { title: string }) {
             Ecommerce SEO | Product SEO | Technical SEO | AI Search Optimization
           </p>
         </div>
-        {photoReady ? (
-          <Media id="home-hero" icon={ShoppingBag} priority sizes="(min-width: 1024px) 45vw, 100vw" className="rounded-lg shadow-raised" />
-        ) : (
-          <HeroIllustration />
-        )}
+        <div className="hero-art relative">
+          {photoReady ? (
+            <Media id="home-hero" icon={ShoppingBag} priority sizes="(min-width: 1024px) 45vw, 100vw" className="rounded-2xl shadow-raised" />
+          ) : (
+            <HeroIllustration />
+          )}
+          <p aria-hidden className="float absolute -top-4 -left-3 hidden items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-xs font-semibold shadow-raised sm:flex">
+            <Search className="size-4 text-primary" /> Category and product SEO
+          </p>
+          <p aria-hidden className="float absolute -right-2 -bottom-4 hidden items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-xs font-semibold shadow-raised [animation-delay:-3s] sm:flex">
+            <Sparkles className="size-4 text-primary" /> AI search ready
+          </p>
+        </div>
       </Container>
     </section>
   );

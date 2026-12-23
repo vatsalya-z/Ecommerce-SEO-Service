@@ -28,7 +28,11 @@ export function Section({
       <Container className="space-y-10">
         {title && (
           <div className={cn("reveal max-w-2xl space-y-3", center && "mx-auto text-center")}>
-            {eyebrow && <p className="text-sm font-semibold tracking-wide text-primary uppercase">{eyebrow}</p>}
+            {eyebrow && (
+              <p className={cn("flex items-center gap-2 text-sm font-semibold tracking-wide text-primary uppercase", center && "justify-center")}>
+                <span aria-hidden className="h-0.5 w-6 rounded-full bg-primary" />{eyebrow}
+              </p>
+            )}
             <h2 className="text-h2 text-balance">{title}</h2>
             {intro && <p className="text-lg leading-relaxed text-muted-foreground">{intro}</p>}
           </div>

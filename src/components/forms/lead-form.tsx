@@ -91,7 +91,7 @@ export function LeadForm({
 
   if (state.status === "sent") {
     return (
-      <div role="status" tabIndex={-1} ref={(node) => node?.focus()} className="flex max-w-2xl gap-4 rounded-lg border border-border bg-accent-subtle p-6">
+      <div role="status" tabIndex={-1} ref={(node) => node?.focus()} className="popup-in flex max-w-2xl gap-4 rounded-lg border border-border bg-accent-subtle p-6">
         <CircleCheck aria-hidden className="size-8 shrink-0 text-success" strokeWidth={1.75} />
         <div className="space-y-2">
           <p className="text-h3 font-heading font-bold text-deep">Thank you for your enquiry</p>
@@ -120,7 +120,7 @@ export function LeadForm({
     wrap(name, label, <Input {...props} {...field(name)} />);
   const select = (name: string, label: string, options: readonly string[], props: ComponentProps<"select"> = {}) =>
     wrap(name, label, (
-      <select {...props} {...field(name)} className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm aria-invalid:border-destructive">
+      <select {...props} {...field(name)} className="h-12 w-full rounded-md border border-input bg-background px-3 text-sm transition hover:border-primary/60 aria-invalid:border-destructive">
         <option value="">Select</option>
         {options.map((option) => <option key={option}>{option}</option>)}
       </select>
@@ -138,7 +138,14 @@ export function LeadForm({
       }}
       className="max-w-2xl space-y-5"
     >
-      {audit && <p className="text-sm font-semibold text-muted-foreground" aria-live="polite">Step {step} of 2</p>}
+      {audit && (
+        <div className="space-y-2">
+          <p className="text-sm font-semibold text-muted-foreground" aria-live="polite">Step {step} of 2</p>
+          <div aria-hidden className="h-1.5 overflow-hidden rounded-full bg-muted">
+            <div className={`h-full rounded-full bg-primary transition-all duration-500 ${step === 1 ? "w-1/2" : "w-full"}`} />
+          </div>
+        </div>
+      )}
 
       <div hidden={audit && step !== 1} className="grid gap-5 sm:grid-cols-2">
         {variant === "pricing" && select("selectedPlan", "Plan", planOptions, { defaultValue: plan, required: true })}

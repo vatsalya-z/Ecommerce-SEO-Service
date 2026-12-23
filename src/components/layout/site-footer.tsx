@@ -44,7 +44,7 @@ export function SiteFooter() {
   const row = "flex items-center gap-2";
 
   return (
-    <footer className="border-t border-border bg-surface pt-14 pb-8">
+    <footer className="relative bg-surface pt-14 pb-8 before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-linear-to-r before:from-transparent before:via-primary before:to-transparent">
       <Container className="max-w-7xl space-y-10">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 xl:grid-cols-[1.4fr_repeat(5,1fr)]">
           <div className="col-span-2 space-y-4 md:col-span-3 xl:col-span-1">
@@ -77,7 +77,7 @@ export function SiteFooter() {
               <ul className="text-sm text-muted-foreground">
                 {column.links.map((link) => (
                   <li key={link.path}>
-                    <Link href={link.path} className="inline-block py-1.5 hover:text-primary">{link.label}</Link>
+                    <Link href={link.path} className="inline-block py-1.5 transition hover:text-primary motion-safe:hover:translate-x-1">{link.label}</Link>
                   </li>
                 ))}
               </ul>

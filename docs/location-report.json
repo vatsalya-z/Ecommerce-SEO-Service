@@ -3,12 +3,12 @@
   "cityRecords": 936,
   "stateAndUnionTerritoryRecords": 36,
   "target": 600,
-  "generatedPages": 58,
-  "reservedSlugsOnly": 914,
+  "generatedPages": 57,
+  "reservedSlugsOnly": 915,
   "published": 0,
   "indexable": 0,
-  "reviewRequired": 14,
-  "noindex": 58,
+  "reviewRequired": 13,
+  "noindex": 57,
   "missingLocalContent": [
     "andhra-pradesh",
     "arunachal-pradesh",
@@ -61,14 +61,6 @@
   "reviewQueue": [
     {
       "slug": "surat",
-      "blockers": [
-        "assessment incomplete",
-        "state is review-required",
-        "not reviewed"
-      ]
-    },
-    {
-      "slug": "faridabad",
       "blockers": [
         "assessment incomplete",
         "state is review-required",

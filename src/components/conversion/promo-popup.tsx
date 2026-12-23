@@ -1,11 +1,11 @@
 "use client";
 
-import { X } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight, Check, ClipboardCheck, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { buttonVariants } from "@/components/ui/button";
+import { LeadForm } from "@/components/forms/lead-form";
+import { Button } from "@/components/ui/button";
 import { mayPrompt } from "@/lib/popup-rules";
 
 type Kind = "exit" | "timed" | "scroll";
@@ -26,13 +26,19 @@ const SCROLL_DEPTH = 0.65;
 
 const number = (value: string | null) => (value ? Number(value) : null);
 
+const points = ["Crawling and indexing blocks", "Category and product page gaps", "What to fix first"];
+
 /**
- * A small card, never a blocking overlay: the page stays readable and focus is
- * not moved. Triggers are exit intent, engaged time and reading depth.
+ * The prompt itself is a small card, never a blocking overlay: the page stays
+ * readable and focus is not moved. The form opens only when the visitor asks.
+ * Triggers are exit intent, engaged time and reading depth.
  */
 export function PromoPopup() {
   const path = usePathname();
   const [shown, setShown] = useState<{ kind: Kind; path: string } | null>(null);
+  const [formPath, setFormPath] = useState<string | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const formOpen = formPath === path;
 
   useEffect(() => {
     const allowed = () => {
@@ -88,11 +94,15 @@ export function PromoPopup() {
   const open = shown?.path === path ? shown : null;
 
   useEffect(() => {
-    if (!open) return;
+    if (formOpen) dialog.current?.showModal();
+  }, [formOpen]);
+
+  useEffect(() => {
+    if (!open || formOpen) return;
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && dismiss();
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, formOpen]);
 
   function dismiss() {
     try {
@@ -103,23 +113,70 @@ export function PromoPopup() {
     setShown(null);
   }
 
+  function closeForm() {
+    setFormPath(null);
+    dismiss();
+  }
+
   if (!open) return null;
+
+  if (formOpen) {
+    return (
+      <dialog
+        ref={dialog}
+        aria-labelledby="popup-form-title"
+        onClose={closeForm}
+        onClick={(event) => event.target === dialog.current && dialog.current.close()}
+        className="sheet m-auto mb-0 max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-2xl bg-background p-0 text-foreground shadow-raised sm:mb-auto sm:max-w-3xl sm:rounded-2xl"
+      >
+        <div className="grid md:grid-cols-[15rem_1fr]">
+          <div className="space-y-4 bg-linear-to-br from-deep to-primary-hover p-6 text-primary-foreground">
+            <ClipboardCheck aria-hidden className="size-9" strokeWidth={1.5} />
+            <p id="popup-form-title" className="pr-10 font-heading text-h3 font-bold">Free Ecommerce SEO Audit</p>
+            <ul className="hidden space-y-2.5 text-sm sm:block">
+              {points.map((point) => (
+                <li key={point} className="flex gap-2"><Check aria-hidden className="mt-0.5 size-4 shrink-0" />{point}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="p-6 pt-12 md:pt-12">
+            <LeadForm variant="audit" />
+          </div>
+        </div>
+        <button type="button" onClick={() => dialog.current?.close()} className="absolute top-3 right-3 flex size-10 items-center justify-center rounded-full border border-input bg-background text-foreground transition hover:rotate-90 hover:border-primary">
+          <X aria-hidden className="size-4" />
+          <span className="sr-only">Close form</span>
+        </button>
+      </dialog>
+    );
+  }
 
   return (
     <aside
       aria-label="Free SEO audit offer"
       data-kind={open.kind}
-      className="popup-in fixed inset-x-3 bottom-20 z-40 rounded-lg border border-border bg-background p-5 shadow-raised sm:left-auto sm:w-96 lg:right-6 lg:bottom-6"
+      className="popup-in fixed inset-x-3 bottom-24 z-40 overflow-hidden rounded-2xl border border-border bg-background shadow-raised sm:left-auto sm:w-96 lg:right-6 lg:bottom-6"
     >
-      <button type="button" onClick={dismiss} className="absolute top-2 right-2 flex size-10 items-center justify-center rounded-md hover:bg-muted">
+      <span aria-hidden className="block h-1.5 bg-linear-to-r from-primary to-deep" />
+      <button type="button" onClick={dismiss} className="absolute top-3 right-2 flex size-10 items-center justify-center rounded-full transition hover:rotate-90 hover:bg-muted">
         <X aria-hidden className="size-4" />
         <span className="sr-only">Dismiss</span>
       </button>
-      <p className="pr-9 font-heading font-bold text-deep">{copy[open.kind].title}</p>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy[open.kind].text}</p>
-      <Link href="/free-ecommerce-seo-audit/" onClick={() => setShown(null)} className={buttonVariants({ size: "sm", className: "mt-4" })}>
-        Get Free SEO Audit
-      </Link>
+      <div className="p-5">
+        <span className="mb-3 flex size-11 items-center justify-center rounded-full bg-accent-subtle text-primary">
+          <ClipboardCheck aria-hidden className="size-5" />
+        </span>
+        <p className="pr-6 font-heading font-bold text-deep">{copy[open.kind].title}</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy[open.kind].text}</p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Button type="button" size="sm" onClick={() => setFormPath(path)}>
+            Get Free SEO Audit <ArrowRight aria-hidden className="size-4" />
+          </Button>
+          <button type="button" onClick={dismiss} className="min-h-10 px-2 text-sm font-semibold text-muted-foreground underline-offset-4 hover:underline">
+            Not now
+          </button>
+        </div>
+      </div>
     </aside>
   );
 }

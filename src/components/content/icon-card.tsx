@@ -26,10 +26,10 @@ export function IconCard({
       )}
     </>
   );
-  const card = "flex h-full flex-col gap-3 rounded-lg border border-border bg-background p-6 shadow-card";
+  const card = "card-line flex h-full flex-col gap-3 rounded-lg border border-border bg-background p-6 shadow-card";
 
   return href ? (
-    <Link href={href} className={`${card} group transition hover:-translate-y-0.5 hover:border-input hover:shadow-raised`}>
+    <Link href={href} className={`${card} group transition duration-300 motion-safe:hover:-translate-y-1.5 hover:border-input hover:shadow-raised`}>
       {body}
     </Link>
   ) : (
