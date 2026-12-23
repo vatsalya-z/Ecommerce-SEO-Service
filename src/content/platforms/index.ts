@@ -1,4 +1,6 @@
 import { definePage } from "@/content/define";
+import { platformDetails } from "@/content/platforms/details";
+import { toTopic } from "@/content/topic-entry";
 import type { PlatformPage } from "@/types/content";
 
 // [slug, name, primaryKeyword, intro, metaDescription]
@@ -26,10 +28,18 @@ const rows: [string, string, string, string, string][] = [
     "Headless commerce SEO: server rendering, routing, metadata, sitemaps, structured data and performance for decoupled storefronts."],
 ];
 
-export const platforms: PlatformPage[] = rows.map(([slug, title, primaryKeyword, intro, metaDescription]) =>
-  definePage<PlatformPage>("platform", {
+/** Add a slug and date once the copy has been reviewed; that publishes the page. */
+const reviewed: Record<string, string> = {};
+
+export const platforms: PlatformPage[] = rows.map(([slug, title, primaryKeyword, intro, metaDescription]) => {
+  const entry = platformDetails[slug];
+  if (!entry) throw new Error(`Missing platform content for ${slug}`);
+  return definePage<PlatformPage>("platform", {
     slug, title, primaryKeyword, intro, metaDescription,
+    secondaryKeywords: slug === "shopify-seo" ? ["shopify seo agency"] : [],
     seoTitle: `${title} Services for Online Stores`,
-    relatedServices: ["ecommerce-technical-seo", "ecommerce-product-seo", "ecommerce-category-seo"],
-  }),
-);
+    ...toTopic(entry),
+    status: reviewed[slug] ? "published" : "draft",
+    lastReviewed: reviewed[slug] ?? null,
+  });
+});

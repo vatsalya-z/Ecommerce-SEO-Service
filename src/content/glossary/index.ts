@@ -1,3 +1,31 @@
 import type { GlossaryTerm } from "@/types/content";
 
-export const glossaryTerms: GlossaryTerm[] = [];
+type Row = [slug: string, term: string, definition: string, example: string, related: string[], resource: string];
+
+const rows: Row[] = [
+  ["ecommerce-seo", "Ecommerce SEO", "The work of improving an online store so its pages can be found in unpaid search results.", "Improving a \"running shoes\" category so it appears when people search for that range.", ["product-seo", "category-seo", "search-intent"], "/services/ecommerce-seo/"],
+  ["product-seo", "Product SEO", "Optimising individual product pages for searches that describe a specific item.", "Adding material and size to a title that previously showed only an internal code.", ["category-seo", "product-schema", "product-feed"], "/services/ecommerce-product-seo/"],
+  ["category-seo", "Category SEO", "Optimising pages that list a range of products so they answer broader searches.", "A \"solid wood dining tables\" page with a clear heading, short guidance and linked products.", ["product-seo", "faceted-navigation", "internal-linking"], "/services/ecommerce-category-seo/"],
+  ["canonical-url", "Canonical URL", "The address chosen to represent a set of duplicate or very similar pages.", "A product reached through two categories declaring its single /products/ address as canonical.", ["indexability", "faceted-navigation"], "/guides/ecommerce-technical-seo-checks/"],
+  ["crawl-budget", "Crawl Budget", "The amount of crawling a search engine is willing and able to do on a site. It mainly matters for very large or fast-changing sites.", "A filter system creating millions of URLs, so new products are discovered slowly.", ["faceted-navigation", "pagination", "indexability"], "/guides/ecommerce-technical-seo-checks/"],
+  ["indexability", "Indexability", "Whether a page is allowed and eligible to be stored in a search engine's index.", "A page with a noindex tag can be crawled but is not indexable.", ["canonical-url", "crawl-budget"], "/services/ecommerce-technical-seo/"],
+  ["structured-data", "Structured Data", "Information about a page written in a standard machine-readable format, often JSON-LD.", "A breadcrumb list stating that a product sits under Footwear and then Sandals.", ["product-schema", "merchant-listing"], "/guides/ecommerce-schema-guide/"],
+  ["product-schema", "Product Schema", "The schema.org vocabulary used to describe a product and its offer.", "Markup giving a name, image, price in INR and \"in stock\".", ["structured-data", "merchant-listing"], "/services/ecommerce-schema-markup/"],
+  ["merchant-listing", "Merchant Listing", "A product result showing details such as price and availability, drawn from page markup or a Merchant Center feed.", "A shopping result displaying a product image, price and seller.", ["product-feed", "product-schema"], "/guides/google-merchant-center-feed-guide/"],
+  ["hreflang", "Hreflang", "An annotation telling search engines which language or regional version of a page to show.", "Separate pages for India and the UK that reference each other.", ["canonical-url", "indexability"], "/services/ecommerce-international-seo/"],
+  ["faceted-navigation", "Faceted Navigation", "Filtering a catalogue by attributes such as brand, size or colour, often producing many URL combinations.", "Indexing \"leather office chairs\" while keeping price-sorted views out of search.", ["crawl-budget", "canonical-url", "pagination"], "/services/ecommerce-faceted-navigation-seo/"],
+  ["pagination", "Pagination", "Splitting a long list of items across several pages, each with its own URL.", "A category continuing at ?page=2 with ordinary links.", ["faceted-navigation", "crawl-budget"], "/guides/category-page-seo-checklist/"],
+  ["core-web-vitals", "Core Web Vitals", "Google's measures of loading (LCP), responsiveness (INP) and visual stability (CLS) from real visits.", "A banner that pushes the buy button down as it loads harms CLS.", ["indexability", "ecommerce-seo"], "/services/ecommerce-speed-optimization/"],
+  ["search-intent", "Search Intent", "What a person is trying to achieve with a search: to learn, compare, find a site or buy.", "\"How to clean suede\" seeks advice; \"buy suede loafers\" seeks products.", ["keyword-cannibalization", "topical-authority"], "/services/ecommerce-keyword-research/"],
+  ["keyword-cannibalization", "Keyword Cannibalization", "Several pages on one site competing for the same search, so none is a clear choice.", "A blog post and a category both targeting \"cotton bedsheets\".", ["search-intent", "internal-linking"], "/services/ecommerce-keyword-research/"],
+  ["topical-authority", "Topical Authority", "An informal term for a site being a thorough, trusted source on a subject. It is not a published Google score.", "A coffee store with accurate, linked guides to beans, grinding and brewing.", ["internal-linking", "search-intent"], "/services/ecommerce-content-seo/"],
+  ["aeo", "AEO", "Answer Engine Optimization: structuring content so questions receive direct, usable answers.", "Opening a sizing page with the answer before the detail.", ["geo", "generative-search"], "/services/ecommerce-aeo/"],
+  ["geo", "GEO", "Generative Engine Optimization: work intended to help AI-generated answers find, understand and cite a business.", "Keeping product facts identical across the store, feed and profiles.", ["aeo", "generative-search"], "/services/ecommerce-geo/"],
+  ["generative-search", "Generative Search", "Search experiences that compose an answer from several sources instead of only listing links.", "A summary comparing three kinds of mattress with links to sources.", ["aeo", "geo"], "/guides/ai-search-for-online-stores/"],
+  ["product-feed", "Product Feed", "A structured file or API submission listing products and their attributes for a shopping platform.", "A daily upload to Merchant Center with titles, prices, stock and GTINs.", ["merchant-listing", "product-schema"], "/services/ecommerce-product-feed-optimization/"],
+  ["internal-linking", "Internal Linking", "Links between pages of the same site that help people and crawlers move around it.", "A buying guide linking to the two categories it discusses.", ["topical-authority", "keyword-cannibalization"], "/services/ecommerce-on-page-seo/"],
+];
+
+export const glossaryTerms: GlossaryTerm[] = rows.map(([slug, term, definition, example, related, resource]) => ({
+  slug, term, definition, example, related, resource,
+}));

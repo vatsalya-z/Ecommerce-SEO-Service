@@ -12,3 +12,6 @@ next-env.d.ts
 .DS_Store
 npm-debug.log*
 .claude/settings.local.json
+
+# generated SEO audit
+/reports/

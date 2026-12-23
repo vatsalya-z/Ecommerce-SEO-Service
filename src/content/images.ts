@@ -1,3 +1,6 @@
+import { guides } from "@/content/guides";
+import { services } from "@/content/services";
+
 /**
  * Art direction for photography still to be generated or shot. Save each file at
  * `src` (under public/), then set status to "ready". Nothing references a pending image.
@@ -22,6 +25,26 @@ const asset = (id: string, folder: string, file: string, alt: string, prompt: st
 });
 
 export const imageAssets: ImageAsset[] = [
+  ...services.map((service) =>
+    asset(`service-${service.slug}`, "services", service.slug, service.detail.photo.alt, service.detail.photo.prompt),
+  ),
+  ...guides.map((guide) =>
+    asset(`guide-${guide.slug}`, "blog", guide.slug, `Cover image for ${guide.title}`, `Editorial product photography illustrating ${guide.category.toLowerCase()} for an online store, ${guide.slug.replaceAll("-", " ")}`),
+  ),
+  asset("industry-home-decor", "industries", "home-decor-styled-shelf", "Styled shelf with vases, cushions and lamps",
+    "Ceramic vases, cushions and a table lamp styled in a bright Indian living room"),
+  asset("industry-grocery", "industries", "grocery-order-packing", "Fresh groceries being packed for delivery",
+    "Vegetables, pulses and jars being packed into a paper delivery bag, natural daylight"),
+  asset("industry-health", "industries", "wellness-products-counter", "Unbranded wellness products on a bright counter",
+    "Unlabelled supplement jars, herbs and a glass of water on a white kitchen counter"),
+  asset("industry-sports", "industries", "sports-equipment-flatlay", "Sports equipment arranged on a studio floor",
+    "Yoga mat, dumbbells and running accessories in a neat studio flat lay"),
+  asset("industry-baby", "industries", "baby-products-soft-light", "Baby clothing and accessories in soft light",
+    "Folded baby garments and wooden toys on a light surface, soft window light, no children"),
+  asset("industry-food", "industries", "packaged-food-still-life", "Unbranded food and drink packaging with ingredients",
+    "Unlabelled pouches and bottles beside fresh ingredients, commercial food photography"),
+  asset("industry-footwear", "industries", "footwear-studio-lineup", "Unbranded shoes lined up in a photo studio",
+    "Row of unbranded sneakers and leather shoes on a light grey sweep, studio lighting"),
   asset("home-hero", "home", "ecommerce-team-reviewing-store-performance", "Ecommerce team reviewing online store performance on a laptop",
     "Two Indian ecommerce professionals reviewing a laptop in a bright office with product samples on the desk, 35mm, shallow depth of field"),
   asset("about", "company", "seo-strategists-planning-session", "SEO strategists planning site structure at a whiteboard",

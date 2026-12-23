@@ -1,6 +1,7 @@
+import { authors } from "@/content/authors";
 import { siteConfig } from "@/lib/seo/config";
 import { absoluteUrl } from "@/lib/seo/url";
-import type { BlogArticle, Breadcrumb, Faq, Guide, PageRecord } from "@/types/content";
+import type { BlogArticle, Breadcrumb, Faq, Guide, PageRecord, PricingPlan } from "@/types/content";
 
 const organizationId = `${siteConfig.url}/#organization`;
 
@@ -11,6 +12,9 @@ export function organizationSchema() {
     "@id": organizationId,
     name: siteConfig.name,
     url: absoluteUrl("/"),
+    description: siteConfig.description,
+    logo: absoluteUrl("/icon.svg"),
+    ...(siteConfig.social.length > 0 && { sameAs: siteConfig.social.map((item) => item.url) }),
     ...(siteConfig.contactEmail && { email: siteConfig.contactEmail }),
     ...(siteConfig.contactPhone && { telephone: siteConfig.contactPhone }),
   };
@@ -63,19 +67,41 @@ function serviceSchema(page: PageRecord) {
 }
 
 function articleSchema(page: BlogArticle | Guide) {
+  const author = "authorSlug" in page ? authors.find((item) => item.slug === page.authorSlug) : undefined;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: page.h1,
     description: page.metaDescription,
-    datePublished: page.publishedAt,
-    dateModified: page.updatedAt ?? page.publishedAt,
+    ...(page.publishedAt && {
+      datePublished: page.publishedAt,
+      dateModified: page.updatedAt ?? page.publishedAt,
+    }),
     mainEntityOfPage: absoluteUrl(page.path),
-    author:
-      "author" in page
-        ? { "@type": "Person", name: page.author }
-        : { "@id": organizationId },
+    // A Person only when a verified author profile is attached.
+    author: author ? { "@type": "Person", name: author.name } : { "@id": organizationId },
     publisher: { "@id": organizationId },
+  };
+}
+
+/** The published monthly plans, as a Service with real Offers. */
+export function pricingSchema(plans: PricingPlan[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Ecommerce SEO plans",
+    url: absoluteUrl("/pricing/"),
+    provider: { "@id": organizationId },
+    offers: plans.flatMap((plan) =>
+      plan.status === "published" && plan.priceInr !== null
+        ? [{
+            "@type": "Offer",
+            name: plan.name,
+            url: absoluteUrl("/pricing/"),
+            priceSpecification: { "@type": "UnitPriceSpecification", price: plan.priceInr, priceCurrency: "INR", unitText: "MONTH" },
+          }]
+        : [],
+    ),
   };
 }
 

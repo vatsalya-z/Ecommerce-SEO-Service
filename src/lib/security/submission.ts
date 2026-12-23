@@ -26,7 +26,7 @@ function isCrossSite(request: Request) {
 export function createSubmissionHandler<S extends z.ZodType>(
   name: string,
   schema: S,
-  save: (db: SupabaseClient, data: z.output<S>) => PromiseLike<{ error: unknown }>,
+  save: (db: SupabaseClient, data: z.output<S>) => Promise<{ error: unknown }>,
 ) {
   return async function POST(request: Request) {
     if (isCrossSite(request)) return reply(403, { message: "Request not allowed." });
@@ -52,8 +52,11 @@ export function createSubmissionHandler<S extends z.ZodType>(
     }
 
     // Honeypot: people never see this field. Answer as if it worked.
-    if (typeof body === "object" && body && "company_fax" in body && body.company_fax) {
-      return reply(200, { ok: true });
+    // A form completed faster than a person can type is treated the same way.
+    if (typeof body === "object" && body) {
+      const trap = "company_fax" in body && Boolean(body.company_fax);
+      const instant = "elapsedMs" in body && typeof body.elapsedMs === "number" && body.elapsedMs < 1500;
+      if (trap || instant) return reply(200, { ok: true });
     }
 
     const parsed = schema.safeParse(body);
@@ -64,15 +67,27 @@ export function createSubmissionHandler<S extends z.ZodType>(
       });
     }
 
+    // A second limit per address, so rotating IPs cannot flood one inbox.
+    const address = (parsed.data as { email?: string }).email;
+    if (address && !(await allowRequest(`${name}:email:${address}`))) {
+      return reply(429, { message: "Too many attempts. Please try again in a few minutes." });
+    }
+
     const db = getSupabaseAdmin();
     if (!db) {
       console.error(`${name}: Supabase is not configured`);
       return reply(503, { message: "We cannot accept submissions right now. Please try again later." });
     }
 
-    const { error } = await save(db, parsed.data);
+    let error: unknown;
+    try {
+      ({ error } = await save(db, parsed.data));
+    } catch (thrown) {
+      error = thrown;
+    }
     if (error) {
-      console.error(`${name}: could not save submission`, error);
+      // Log the code only: database messages can quote submitted values.
+      console.error(`${name}: could not save submission`, (error as { code?: string }).code ?? "unknown");
       return reply(500, { message: "Something went wrong on our side. Please try again." });
     }
     return reply(200, { ok: true });

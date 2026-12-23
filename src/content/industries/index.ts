@@ -1,4 +1,6 @@
 import { definePage } from "@/content/define";
+import { industryDetails } from "@/content/industries/details";
+import { toTopic } from "@/content/topic-entry";
 import type { IndustryPage } from "@/types/content";
 
 // [slug, name, primaryKeyword, intro, metaDescription]
@@ -6,7 +8,7 @@ const rows: [string, string, string, string, string][] = [
   ["fashion-ecommerce-seo", "Fashion Ecommerce SEO", "fashion ecommerce seo",
     "SEO for apparel stores with seasonal ranges, many variants and fast-changing stock.",
     "SEO for fashion and apparel stores: seasonal collections, size and colour variants, out-of-stock handling and style-led content."],
-  ["beauty-skincare-ecommerce-seo", "Beauty and Skincare SEO", "beauty ecommerce seo",
+  ["beauty-ecommerce-seo", "Beauty and Skincare SEO", "beauty ecommerce seo",
     "SEO for beauty and skincare brands, where ingredient, concern and routine searches matter.",
     "SEO for beauty and skincare brands: ingredient and skin-concern searches, routine guides, trust signals and product page clarity."],
   ["electronics-ecommerce-seo", "Electronics Ecommerce SEO", "electronics ecommerce seo",
@@ -41,10 +43,17 @@ const rows: [string, string, string, string, string][] = [
     "SEO for footwear stores: use-case and style categories, size variants, fit guidance, filters and image optimisation."],
 ];
 
-export const industries: IndustryPage[] = rows.map(([slug, title, primaryKeyword, intro, metaDescription]) =>
-  definePage<IndustryPage>("industry", {
+/** Add a slug and date once the copy has been reviewed; that publishes the page. */
+const reviewed: Record<string, string> = {};
+
+export const industries: IndustryPage[] = rows.map(([slug, title, primaryKeyword, intro, metaDescription]) => {
+  const entry = industryDetails[slug];
+  if (!entry) throw new Error(`Missing industry content for ${slug}`);
+  return definePage<IndustryPage>("industry", {
     slug, title, primaryKeyword, intro, metaDescription,
     seoTitle: `${title} Services`,
-    relatedServices: ["ecommerce-category-seo", "ecommerce-product-seo", "ecommerce-content-seo"],
-  }),
-);
+    ...toTopic(entry),
+    status: reviewed[slug] ? "published" : "draft",
+    lastReviewed: reviewed[slug] ?? null,
+  });
+});

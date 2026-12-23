@@ -1,0 +1,175 @@
+{
+  "totalRecords": 972,
+  "cityRecords": 936,
+  "stateAndUnionTerritoryRecords": 36,
+  "target": 600,
+  "generatedPages": 58,
+  "reservedSlugsOnly": 914,
+  "published": 0,
+  "indexable": 0,
+  "reviewRequired": 14,
+  "noindex": 58,
+  "missingLocalContent": [
+    "andhra-pradesh",
+    "arunachal-pradesh",
+    "assam",
+    "bihar",
+    "chhattisgarh",
+    "goa",
+    "gujarat",
+    "haryana",
+    "himachal-pradesh",
+    "jharkhand",
+    "karnataka",
+    "kerala",
+    "madhya-pradesh",
+    "maharashtra",
+    "manipur",
+    "meghalaya",
+    "mizoram",
+    "nagaland",
+    "odisha",
+    "punjab",
+    "rajasthan",
+    "sikkim",
+    "tamil-nadu",
+    "telangana",
+    "tripura",
+    "uttar-pradesh",
+    "uttarakhand",
+    "west-bengal",
+    "andaman-and-nicobar-islands",
+    "chandigarh",
+    "dadra-and-nagar-haveli-and-daman-and-diu",
+    "delhi",
+    "jammu-and-kashmir",
+    "ladakh",
+    "lakshadweep",
+    "puducherry",
+    "ahmedabad",
+    "gurugram",
+    "bengaluru",
+    "mumbai",
+    "pune",
+    "chennai",
+    "hyderabad",
+    "kolkata"
+  ],
+  "duplicateSlugs": [],
+  "duplicateTitles": [],
+  "duplicateDescriptions": [],
+  "reviewQueue": [
+    {
+      "slug": "surat",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    },
+    {
+      "slug": "faridabad",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    },
+    {
+      "slug": "panipat",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    },
+    {
+      "slug": "ludhiana",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    },
+    {
+      "slug": "jaipur",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    },
+    {
+      "slug": "jodhpur",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    },
+    {
+      "slug": "tiruppur",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    },
+    {
+      "slug": "noida",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    },
+    {
+      "slug": "kanpur",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    },
+    {
+      "slug": "agra",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    },
+    {
+      "slug": "varanasi",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    },
+    {
+      "slug": "moradabad",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    },
+    {
+      "slug": "firozabad",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    },
+    {
+      "slug": "mirzapur",
+      "blockers": [
+        "assessment incomplete",
+        "state is review-required",
+        "not reviewed"
+      ]
+    }
+  ]
+}

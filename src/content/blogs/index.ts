@@ -1,4 +1,7 @@
 import type { BlogArticle } from "@/types/content";
 
-// Add articles with definePage<BlogArticle>("blog", {...}).
+/**
+ * Written and reviewed articles only. Each starts from a brief in ./backlog.ts.
+ * Set status "published" with publishedAt and lastReviewed to make one public.
+ */
 export const blogArticles: BlogArticle[] = [];

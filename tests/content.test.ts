@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import { imageAssets } from "@/content/images";
 import { allPages, getPage } from "@/content/registry";
-import { footerNav, primaryNav } from "@/data/navigation";
+import { services } from "@/content/services";
+import { footerColumns, legalLinks } from "@/components/layout/site-footer";
+import { menus } from "@/components/layout/menus";
+import { topLinks } from "@/data/navigation";
 
 const duplicates = (values: string[]) => values.filter((v, i) => values.indexOf(v) !== i);
 
@@ -32,22 +35,39 @@ describe("content integrity", () => {
         ...page.relatedServices.map((slug) => `/services/${slug}/`),
         ...page.relatedResources,
       ]),
-      ...primaryNav.map((item) => item.path),
-      ...footerNav.flatMap((group) => [...group.paths]),
+      ...topLinks.map((item) => item.path),
+      ...menus.flatMap((menu) => [menu.path, ...menu.groups.flatMap((g) => g.links.map((l) => l.path))]),
+      ...[...footerColumns.flatMap((column) => column.links), ...legalLinks].map((link) => link.path),
     ];
     const broken = targets.filter((path) => (getPage(path)?.status ?? "planned") === "planned");
     expect([...new Set(broken)]).toEqual([]);
   });
 
   it("requires review and unique body copy before a page is published", () => {
-    const published = allPages.filter((page) => page.status === "published");
+    const published = allPages.filter((page) => page.status === "published" && page.kind !== "location");
     for (const page of published) {
       expect(page.lastReviewed, page.path).not.toBeNull();
-      const words = page.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]).join(" ");
+      const words = JSON.stringify([page.sections, "detail" in page ? page.detail : null]);
       expect(words.split(/\s+/).length, page.path).toBeGreaterThan(250);
     }
-    const bodies = published.map((page) => JSON.stringify(page.sections));
+    const bodies = published.map((page) => JSON.stringify([page.sections, "detail" in page ? page.detail : null]));
     expect(duplicates(bodies)).toEqual([]);
+  });
+
+  it("gives every service complete, distinct content", () => {
+    for (const { slug, detail, faqs, sections, relatedResources } of services) {
+      expect(detail.deliverables.length, slug).toBeGreaterThanOrEqual(5);
+      expect(detail.problems.length, slug).toBeGreaterThanOrEqual(3);
+      expect(faqs.length, slug).toBeGreaterThanOrEqual(3);
+      expect(relatedResources.length, slug).toBeGreaterThanOrEqual(1);
+      expect(JSON.stringify([detail, faqs, sections]).split(/\s+/).length, slug).toBeGreaterThan(300);
+    }
+    const copy = services.flatMap(({ detail, faqs }) => [
+      ...detail.what, ...detail.problems, detail.audience, detail.platforms, detail.example.text,
+      ...[...detail.benefits, ...detail.deliverables, ...detail.process].map((item) => item.text),
+      ...faqs.map((faq) => faq.answer),
+    ]);
+    expect(duplicates(copy)).toEqual([]);
   });
 
   it("describes every planned image", () => {

@@ -1,11 +1,17 @@
 import { definePage } from "@/content/define";
+import { contentDetails } from "@/content/services/details/content";
+import { depthSections } from "@/content/services/details/depth";
+import { feedsAndAiDetails } from "@/content/services/details/feeds-ai";
+import { storeDetails } from "@/content/services/details/store";
+import { strategyDetails } from "@/content/services/details/strategy";
+import { titled, type ServiceEntry } from "@/content/services/entry";
 import type { ServicePage } from "@/types/content";
 
 // [slug, name, seoTitle, primaryKeyword, secondaryKeywords, intro, metaDescription, relatedSlugs]
 type Row = [string, string, string, string, string[], string, string, string[]];
 
 const rows: Row[] = [
-  ["ecommerce-seo", "Ecommerce SEO Services", "Ecommerce SEO Services for Online Stores", "ecommerce seo services", ["seo for online stores", "ecommerce seo company"],
+  ["ecommerce-seo", "Ecommerce SEO Services", "Ecommerce SEO Services for Online Stores", "ecommerce seo services", ["ecommerce seo company", "ecommerce website seo", "ecommerce seo expert", "ecommerce seo services india"],
     "A complete organic growth programme for online stores, covering technical health, category and product pages, content and authority.",
     "Ecommerce SEO services covering technical fixes, category and product page optimisation, content and link acquisition for online stores.",
     ["ecommerce-seo-audit", "ecommerce-technical-seo", "ecommerce-category-seo"]],
@@ -13,18 +19,18 @@ const rows: Row[] = [
     "A structured review of crawling, indexing, site structure, page templates and content that shows what is holding a store back.",
     "An ecommerce SEO audit of crawling, indexation, site structure, templates and content, with a prioritised list of fixes for your store.",
     ["ecommerce-technical-seo", "ecommerce-competitor-analysis"]],
-  ["ecommerce-product-seo", "Ecommerce Product SEO", "Ecommerce Product Page SEO Services", "product page seo", ["ecommerce product seo"],
+  ["ecommerce-product-seo", "Ecommerce Product SEO", "Ecommerce Product Page SEO Services", "product page seo", ["product seo services", "product description seo", "product title optimization", "product page optimization", "ecommerce product optimization"],
     "Optimisation of product titles, descriptions, images, structured data and internal links so individual products can be found.",
     "Product page SEO for online stores: titles, descriptions, images, structured data, variants and internal linking that help products rank.",
     ["ecommerce-category-seo", "product-image-seo", "ecommerce-schema-markup"]],
-  ["ecommerce-category-seo", "Ecommerce Category SEO", "Ecommerce Category Page SEO Services", "category page seo", ["ecommerce category seo", "collection page seo"],
+  ["ecommerce-category-seo", "Ecommerce Category SEO", "Ecommerce Category Page SEO Services", "ecommerce category page seo", ["category page seo", "collection page seo", "category page optimization", "ecommerce category seo"],
     "Work on category and collection pages, which usually carry a store's highest-intent non-brand searches.",
     "Category and collection page SEO: keyword mapping, page structure, useful copy, faceted navigation control and internal linking.",
     ["ecommerce-product-seo", "ecommerce-keyword-research"]],
-  ["ecommerce-technical-seo", "Ecommerce Technical SEO", "Ecommerce Technical SEO Services", "ecommerce technical seo", ["crawl budget", "faceted navigation seo"],
+  ["ecommerce-technical-seo", "Ecommerce Technical SEO", "Ecommerce Technical SEO Services", "ecommerce technical seo", ["crawl budget", "ecommerce duplicate content", "ecommerce canonical tags"],
     "Fixes for the crawling, indexing, duplication and rendering problems that large product catalogues tend to create.",
     "Technical SEO for ecommerce sites: crawl control, faceted navigation, duplicate URLs, canonical tags, rendering and Core Web Vitals.",
-    ["ecommerce-speed-optimization", "ecommerce-schema-markup", "ecommerce-migration-seo"]],
+    ["ecommerce-speed-optimization", "ecommerce-schema-markup", "ecommerce-website-migration-seo"]],
   ["ecommerce-on-page-seo", "Ecommerce On-Page SEO", "Ecommerce On-Page SEO Services", "ecommerce on page seo", ["on page seo for online stores"],
     "Page-level improvements to titles, headings, copy and internal links across store templates.",
     "On-page SEO for online stores: titles, meta descriptions, headings, copy and internal links applied consistently across page templates.",
@@ -53,11 +59,11 @@ const rows: Row[] = [
     "Accurate Product, Offer, Breadcrumb and related structured data that matches what shoppers see.",
     "Ecommerce schema markup: Product, Offer, Review, Breadcrumb and Organization structured data implemented and validated for your store.",
     ["ecommerce-product-seo", "google-merchant-center-seo"]],
-  ["ecommerce-migration-seo", "Ecommerce Website Migration SEO", "Ecommerce Migration SEO Services", "ecommerce migration seo", ["replatforming seo", "redirect mapping"],
+  ["ecommerce-website-migration-seo", "Ecommerce Website Migration SEO", "Ecommerce Migration SEO Services", "ecommerce migration seo", ["replatforming seo", "redirect mapping"],
     "SEO planning and checks for a change of platform, domain or design, so existing visibility is protected.",
     "SEO support for ecommerce migrations and replatforming: URL mapping, redirects, pre-launch checks and post-launch monitoring.",
     ["ecommerce-technical-seo", "ecommerce-seo-audit"]],
-  ["ecommerce-speed-optimization", "Ecommerce Speed Optimization", "Ecommerce Website Speed Optimization", "ecommerce speed optimization", ["core web vitals for ecommerce"],
+  ["ecommerce-speed-optimization", "Ecommerce Speed Optimization", "Ecommerce Website Speed Optimization", "ecommerce speed optimization", ["ecommerce website speed optimization", "core web vitals for ecommerce"],
     "Faster category, product and checkout pages through work on images, scripts, apps and templates.",
     "Speed optimisation for online stores: Core Web Vitals, image delivery, third-party scripts, apps and theme performance.",
     ["ecommerce-technical-seo", "ecommerce-conversion-optimization"]],
@@ -69,15 +75,15 @@ const rows: Row[] = [
     "SEO for large catalogues and multiple teams, where templates, governance and prioritisation matter most.",
     "Enterprise ecommerce SEO for large catalogues: template-level changes, crawl management, prioritisation and work alongside your teams.",
     ["ecommerce-technical-seo", "ecommerce-international-seo"]],
-  ["ecommerce-aeo", "Ecommerce AEO", "Answer Engine Optimization for Ecommerce", "ecommerce answer engine optimization", ["aeo services"],
+  ["ecommerce-aeo", "Ecommerce AEO", "Answer Engine Optimization for Ecommerce", "ecommerce answer engine optimization", ["ecommerce aeo services"],
     "Content and markup that help search features and assistants give accurate answers about your products.",
     "Answer Engine Optimization for online stores: clear answers to buyer questions, structured data and content that answer features can use.",
     ["ecommerce-geo", "ecommerce-schema-markup"]],
-  ["ecommerce-geo", "Ecommerce GEO", "Generative Engine Optimization for Ecommerce", "ecommerce generative engine optimization", ["geo services"],
+  ["ecommerce-geo", "Ecommerce GEO", "Generative Engine Optimization for Ecommerce", "ecommerce generative engine optimization", ["ecommerce geo services"],
     "Improving how accurately generative search tools describe, cite and recommend your brand and products.",
     "Generative Engine Optimization for ecommerce brands: entity clarity, citable content and monitoring of how AI search describes you.",
     ["ecommerce-aeo", "ecommerce-ai-seo"]],
-  ["ecommerce-ai-seo", "Ecommerce AI SEO", "AI SEO Services for Ecommerce Stores", "ecommerce ai seo", ["ai search visibility"],
+  ["ecommerce-ai-seo", "Ecommerce AI SEO", "AI SEO Services for Ecommerce Stores", "ecommerce ai seo", ["ai search optimization for ecommerce", "ecommerce chatgpt visibility"],
     "Preparing a store for AI-driven search, including crawler access, product data quality and citable content.",
     "AI search visibility for online stores: crawler access, product data quality, structured content and tracking across AI search tools.",
     ["ecommerce-geo", "ecommerce-aeo"]],
@@ -105,11 +111,60 @@ const rows: Row[] = [
     "Local visibility for online brands that also run stores, showrooms, warehouses or local delivery.",
     "Local SEO for ecommerce brands with stores or local delivery: Google Business Profile, location pages and local product availability.",
     ["ecommerce-seo", "google-merchant-center-seo"]],
+  ["ecommerce-review-seo", "Ecommerce Review SEO", "Ecommerce Review SEO Services", "ecommerce review seo", ["product reviews seo"],
+    "Collecting and presenting genuine customer reviews so they help shoppers and search engines.",
+    "Ecommerce review SEO: genuine review collection, crawlable display, accurate rating markup and use of review language on product pages.",
+    ["ecommerce-product-seo", "ecommerce-schema-markup"]],
+  ["ecommerce-faceted-navigation-seo", "Ecommerce Faceted Navigation SEO", "Faceted Navigation SEO for Online Stores", "faceted navigation seo services", ["filter url seo"],
+    "Deciding which filter combinations deserve to rank and keeping the rest from wasting crawl time.",
+    "Faceted navigation SEO: choose indexable filter pages, control crawlable URL combinations and stop duplicates draining crawl budget.",
+    ["ecommerce-category-seo", "ecommerce-technical-seo"]],
+  ["ecommerce-pagination-seo", "Ecommerce Pagination SEO", "Ecommerce Pagination SEO Services", "ecommerce pagination seo", ["infinite scroll seo", "load more seo"],
+    "Making sure products on page two and beyond can still be crawled and found.",
+    "Pagination SEO for online stores: crawlable page links, canonicals, load more and infinite scroll setups that keep products discoverable.",
+    ["ecommerce-category-seo", "ecommerce-technical-seo"]],
+  ["ecommerce-product-feed-optimization", "Ecommerce Product Feed Optimization", "Product Feed Optimization Services", "product feed optimization services", ["shopping feed management"],
+    "Structured, accurate product data for Google, Meta, marketplaces and other channels.",
+    "Product feed optimisation: attribute mapping, title rules, variant grouping and error monitoring for shopping and commerce channels.",
+    ["google-merchant-center-seo", "ecommerce-schema-markup"]],
+  ["ecommerce-seo-consulting", "Ecommerce SEO Consulting", "Ecommerce SEO Consulting Services", "ecommerce seo consultant", ["seo consulting for online stores"],
+    "Advice, review and direction for teams that will do the implementation themselves.",
+    "Ecommerce SEO consulting for in-house teams: strategy sessions, roadmap reviews, specifications, training and pre-release SEO checks.",
+    ["ecommerce-seo-audit", "enterprise-ecommerce-seo"]],
 ];
 
+const details: Record<string, ServiceEntry> = {
+  ...strategyDetails,
+  ...storeDetails,
+  ...contentDetails,
+  ...feedsAndAiDetails,
+};
+
+/**
+ * Add a slug and date here once someone has reviewed that page's copy. It then
+ * becomes indexable (when ALLOW_INDEXING is on) and joins the sitemap.
+ */
+const reviewed: Record<string, string> = {};
+
 export const services: ServicePage[] = rows.map(
-  ([slug, title, seoTitle, primaryKeyword, secondaryKeywords, intro, metaDescription, relatedServices]) =>
-    definePage<ServicePage>("service", {
+  ([slug, title, seoTitle, primaryKeyword, secondaryKeywords, intro, metaDescription, relatedServices]) => {
+    const entry = details[slug];
+    if (!entry) throw new Error(`Missing service content for ${slug}`);
+    const { faqs, guides, sections, ...detail } = entry;
+    return definePage<ServicePage>("service", {
       slug, title, seoTitle, primaryKeyword, secondaryKeywords, intro, metaDescription, relatedServices,
-    }),
+      detail: {
+        ...detail,
+        benefits: detail.benefits.map(titled),
+        deliverables: detail.deliverables.map(titled),
+        process: detail.process.map(titled),
+        example: titled(detail.example),
+      },
+      sections: [...(sections ?? []), ...(depthSections[slug] ? [depthSections[slug]] : [])],
+      faqs: faqs.map(([question, answer]) => ({ question, answer })),
+      relatedResources: guides.map((guide) => `/guides/${guide}/`),
+      status: reviewed[slug] ? "published" : "draft",
+      lastReviewed: reviewed[slug] ?? null,
+    });
+  },
 );

@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
+  async redirects() {
+    return [
+      { source: "/free-seo-audit/", destination: "/free-ecommerce-seo-audit/", statusCode: 301 },
+      {
+        source: "/industries/beauty-skincare-ecommerce-seo/",
+        destination: "/industries/beauty-ecommerce-seo/",
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

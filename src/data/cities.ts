@@ -23,7 +23,7 @@ export const citiesByState: Record<string, string[]> = {
   "tamil-nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem", "Tiruppur", "Erode"],
   telangana: ["Hyderabad", "Warangal", "Nizamabad"],
   tripura: ["Agartala"],
-  "uttar-pradesh": ["Noida", "Ghaziabad", "Lucknow", "Kanpur", "Agra", "Varanasi", "Meerut", "Prayagraj", "Bareilly", "Aligarh", "Moradabad", "Gorakhpur"],
+  "uttar-pradesh": ["Noida", "Ghaziabad", "Lucknow", "Kanpur", "Agra", "Varanasi", "Meerut", "Prayagraj", "Bareilly", "Aligarh", "Moradabad", "Gorakhpur", "Firozabad", "Mirzapur"],
   uttarakhand: ["Dehradun", "Haridwar", "Haldwani"],
   "west-bengal": ["Kolkata", "Howrah", "Siliguri", "Durgapur", "Asansol"],
   "jammu-and-kashmir": ["Srinagar", "Jammu"],

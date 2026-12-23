@@ -4,7 +4,9 @@ import { getStaticPage } from "@/content/registry";
 import { getBreadcrumbs } from "@/lib/seo/breadcrumbs";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { absoluteUrl } from "@/lib/seo/url";
-import { sitemapEntries } from "@/lib/sitemap/entries";
+import { sitemapEntries, sitemapSegments } from "@/lib/sitemap/entries";
+import { indexXml, urlsetXml } from "@/lib/sitemap/xml";
+import { llmsFullText } from "@/lib/seo/llms";
 import type { PageRecord } from "@/types/content";
 
 const base = getStaticPage("/about/");
@@ -30,11 +32,25 @@ describe("seo utilities", () => {
   });
 
   it("lists only published, reviewed pages with content in the sitemap", () => {
-    expect(sitemapEntries([base])).toEqual([]);
+    expect(sitemapEntries([{ ...base, status: "draft" }])).toEqual([]);
     expect(sitemapEntries([{ ...published, sections: [] }])).toEqual([]);
     expect(sitemapEntries([published])).toEqual([
       { url: "https://ecommerceseoservice.in/about/", lastModified: "2026-12-23" },
     ]);
+  });
+
+  it("segments sitemaps and lists only non-empty files in the index", () => {
+    const segments = sitemapSegments([published]);
+    expect(Object.keys(segments)).toContain("locations-1");
+    const index = indexXml(segments);
+    expect(index).toContain("/sitemaps/static.xml</loc>");
+    expect(index).not.toContain("services.xml");
+    expect(urlsetXml(segments.static!)).toContain("<lastmod>2026-12-23</lastmod>");
+  });
+
+  it("keeps unreviewed copy out of llms-full.txt", () => {
+    expect(llmsFullText([base])).toContain("No pages have completed editorial review");
+    expect(llmsFullText([published])).toContain("URL: https://ecommerceseoservice.in/about/");
   });
 
   it("derives breadcrumbs from the path", () => {

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { ContentSections } from "@/components/content/content-sections";
 import { FaqList } from "@/components/content/faq-list";
 import { LinkGrid } from "@/components/content/link-grid";
 import { JsonLd } from "@/components/schema/json-ld";
@@ -8,7 +9,7 @@ import { Container } from "@/components/ui/container";
 import { resourceLinks, serviceLinks } from "@/content/registry";
 import { pageSchemas } from "@/lib/schema";
 import { getBreadcrumbs } from "@/lib/seo/breadcrumbs";
-import type { PageRecord } from "@/types/content";
+import type { Guide, PageRecord } from "@/types/content";
 
 /** Shared page layout. It renders the only H1 on the page. */
 export function PageView({ page, children }: { page: PageRecord; children?: ReactNode }) {
@@ -31,19 +32,18 @@ export function PageView({ page, children }: { page: PageRecord; children?: Reac
       </header>
 
       <Container className="space-y-14 py-12 sm:py-16">
-        {page.sections.map((section) => (
-          <section key={section.id} id={section.id} className="max-w-3xl space-y-4">
-            <h2 className="text-h2">{section.heading}</h2>
-            {section.paragraphs.map((text) => (
-              <p key={text} className="leading-relaxed">{text}</p>
-            ))}
-            {section.bullets && (
-              <ul className="list-disc space-y-2 pl-5">
-                {section.bullets.map((text) => <li key={text}>{text}</li>)}
-              </ul>
-            )}
+        {page.sections.length > 0 && <ContentSections sections={page.sections} />}
+
+        {"references" in page && (
+          <section className="max-w-3xl space-y-3">
+            <h2 className="text-h3">References</h2>
+            <ul className="list-disc space-y-1 pl-5 text-sm">
+              {(page as Guide).references?.map((item) => (
+                <li key={item.url}><a href={item.url} rel="noopener" target="_blank" className="underline hover:text-primary">{item.title}</a></li>
+              ))}
+            </ul>
           </section>
-        ))}
+        )}
 
         {children}
 
