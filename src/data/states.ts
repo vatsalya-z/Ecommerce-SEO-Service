@@ -1,0 +1,20 @@
+// India's 28 states and 8 union territories: [slug, name, type]
+export const states: [string, string, "state" | "union-territory"][] = [
+  ["andhra-pradesh", "Andhra Pradesh", "state"], ["arunachal-pradesh", "Arunachal Pradesh", "state"],
+  ["assam", "Assam", "state"], ["bihar", "Bihar", "state"], ["chhattisgarh", "Chhattisgarh", "state"],
+  ["goa", "Goa", "state"], ["gujarat", "Gujarat", "state"], ["haryana", "Haryana", "state"],
+  ["himachal-pradesh", "Himachal Pradesh", "state"], ["jharkhand", "Jharkhand", "state"],
+  ["karnataka", "Karnataka", "state"], ["kerala", "Kerala", "state"], ["madhya-pradesh", "Madhya Pradesh", "state"],
+  ["maharashtra", "Maharashtra", "state"], ["manipur", "Manipur", "state"], ["meghalaya", "Meghalaya", "state"],
+  ["mizoram", "Mizoram", "state"], ["nagaland", "Nagaland", "state"], ["odisha", "Odisha", "state"],
+  ["punjab", "Punjab", "state"], ["rajasthan", "Rajasthan", "state"], ["sikkim", "Sikkim", "state"],
+  ["tamil-nadu", "Tamil Nadu", "state"], ["telangana", "Telangana", "state"], ["tripura", "Tripura", "state"],
+  ["uttar-pradesh", "Uttar Pradesh", "state"], ["uttarakhand", "Uttarakhand", "state"],
+  ["west-bengal", "West Bengal", "state"],
+  ["andaman-and-nicobar-islands", "Andaman and Nicobar Islands", "union-territory"],
+  ["chandigarh", "Chandigarh", "union-territory"],
+  ["dadra-and-nagar-haveli-and-daman-and-diu", "Dadra and Nagar Haveli and Daman and Diu", "union-territory"],
+  ["delhi", "Delhi", "union-territory"], ["jammu-and-kashmir", "Jammu and Kashmir", "union-territory"],
+  ["ladakh", "Ladakh", "union-territory"], ["lakshadweep", "Lakshadweep", "union-territory"],
+  ["puducherry", "Puducherry", "union-territory"],
+];

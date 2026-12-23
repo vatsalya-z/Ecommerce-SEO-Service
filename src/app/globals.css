@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Design tokens. Light theme only, by design. */
+@theme {
+  --color-background: #ffffff;
+  --color-surface: #f6f8fb;
+  --color-foreground: #0e1b36;
+  --color-muted-foreground: #4b5876;
+  --color-primary: #123c8c;
+  --color-primary-hover: #0e2f70;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #2f6bdb;
+  --color-accent-subtle: #eaf1fd;
+  --color-border: #e1e6ef;
+  --color-input: #c5cede;
+  --color-ring: #2f6bdb;
+  --color-destructive: #b42318;
+  --color-success: #067647;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+
+  /* Type scale. Spacing uses Tailwind's 4px base. */
+  --text-display: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --text-display--line-height: 1.1;
+  --text-h1: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --text-h1--line-height: 1.15;
+  --text-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-h2--line-height: 1.25;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.4;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --shadow-card: 0 1px 2px rgb(14 27 54 / 0.05), 0 4px 12px rgb(14 27 54 / 0.04);
+  --shadow-raised: 0 8px 24px rgb(14 27 54 / 0.1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-bold tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
